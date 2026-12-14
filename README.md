@@ -32,7 +32,7 @@
 
 ### 方式一：直接下载成品安装包（推荐，无需 Node.js）
 
-1. 前往 **[Releases 最新版本页面](https://github.com/Neno0212/bili-porter/releases/latest)**，下载 `BiliSub-AI-v*.zip` 并解压到一个固定文件夹（不要删除该文件夹）。
+1. 前往 **[Releases 最新版本页面](https://github.com/Neno0212/bilisub-ai/releases/latest)**，下载 `BiliSub-AI-v*.zip` 并解压到一个固定文件夹（不要删除该文件夹）。
 2. 打开 Chrome 地址栏输入 `chrome://extensions`（Edge 为 `edge://extensions`）。
 3. 开启右上角的 **开发者模式**。
 4. 点击左上角 **加载已解压的扩展程序**，选中刚才解压出来的文件夹即可！
@@ -41,8 +41,8 @@
 ### 方式二：从源码本地构建（开发者）
 
 ```bash
-git clone https://github.com/Neno0212/bili-porter.git
-cd bili-porter
+git clone https://github.com/Neno0212/bilisub-ai.git
+cd bilisub-ai
 npm install
 npm run build
 ```
