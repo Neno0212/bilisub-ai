@@ -269,11 +269,14 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <div className="brand-badge">BP</div>
+          <img src="/icons/icon48.png" alt="BiliSub AI" className="brand-icon" />
           <div style={{ minWidth: 0 }}>
-            <div className="brand-title">BiliPorter</div>
+            <div className="brand-title-row">
+              <span className="brand-title">BiliSub</span>
+              <span className="brand-ai-chip">AI</span>
+            </div>
             <div className="brand-sub">
-              {settings.apiKey ? `${providerLabel} · 已就绪` : '点击右上角配置 API Key'}
+              {settings.apiKey ? `${providerLabel} · 已就绪` : '点击右上角配置 AI 模型 Key'}
             </div>
           </div>
         </div>
@@ -339,8 +342,8 @@ export default function App() {
 
         {!video ? (
           <div className="empty-state">
-            <Youtube size={36} color="var(--accent-pink)" />
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+            <Youtube size={38} color="var(--md-primary)" />
+            <div style={{ fontWeight: 600, color: 'var(--md-on-surface)' }}>
               {loadingVideo ? '正在解析当前 YouTube 视频...' : '请打开任意 YouTube 视频页面'}
             </div>
             <div style={{ fontSize: 12 }}>

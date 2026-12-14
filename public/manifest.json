@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "BiliPorter - YouTube → B站 搬运制片台",
-  "version": "1.0.0",
-  "description": "YouTube 侧边栏双语字幕 AI 精翻、视频同步校对与 B 站投稿素材包生成器（原生支持 AMD Radeon Cloud 与 NVIDIA NIM）",
+  "name": "BiliSub AI - YouTube 字幕精翻与 B 站搬运助手",
+  "version": "1.1.0",
+  "description": "Material Design 风格 YouTube 侧边栏 AI 双语字幕精翻、视频同步校对与 B 站投稿素材包生成器（支持 AMD Radeon Cloud 与 NVIDIA NIM）",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "打开 BiliPorter 搬运制片台",
+    "default_title": "打开 BiliSub AI 字幕制片台",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

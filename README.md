@@ -1,12 +1,13 @@
-# BiliPorter · YouTube → B站 搬运制片台（Chrome 侧边栏插件）
+# BiliSub AI · YouTube 字幕精翻与 B 站搬运助手（Chrome 侧边栏插件）
 
-> 告别老式网页复制链接和云服务器风控！直接在 YouTube 播放页右侧展开 **Chrome Side Panel**，利用 **AMD Radeon Cloud (Token Factory)** 或 **NVIDIA NIM** 一键完成去翻译腔双语字幕精翻、视频同步微调、B 站投稿文案生成与 ZIP 打包。
+> 采用 **Google Material Design 3** 原生设计风格（自动适配 Chrome 浅色/深色主题），直接在 YouTube 播放页右侧展开 **Chrome Side Panel**，利用 **AMD Radeon Cloud (Token Factory)** 或 **NVIDIA NIM** 一键完成去翻译腔双语字幕精翻、视频同步微调、B 站投稿文案生成与 ZIP 打包。
 
 ---
 
 ## 核心特性
 
-- **零复制粘贴、天然免疫风控**：直接读取当前打开的 YouTube 视频信息、高清封面、章节时间轴与原生/自动字幕轨道。
+- **Google 原生 Material Design 3 体验**：自适应 Chrome 浅色/深色外观，与 Google Translate 等原生插件浑然一体。
+- **零复制粘贴、天然免疫风控**：通过 Innertube 移动端客户端接口与页面联动，直接读取当前打开的 YouTube 视频信息、高清封面、章节时间轴与原生/自动字幕轨道。
 - **原生接入 AMD Radeon Cloud & NVIDIA NIM**：
   - 内置 **AMD Radeon Cloud (Token Factory)** (`https://developer.amd.com.cn/radeon/api/v1`) 与 **NVIDIA NIM** (`https://integrate.api.nvidia.com/v1`) 预设，同时也支持任意自定义 OpenAI 兼容接口（DeepSeek / OpenRouter / Ollama 等）。
   - 支持一键拉取最新可用模型目录，并内置 `<think>` 推理标签与 Markdown 代码块容错解析。

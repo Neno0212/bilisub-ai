@@ -117,7 +117,7 @@ export function SettingsDrawer({ settings, onSave, onClose }: SettingsDrawerProp
                 </button>
               ))}
             </div>
-            <p style={{ fontSize: 11.5, color: 'var(--text-muted)', margin: '6px 0 0' }}>
+            <p style={{ fontSize: 11.5, color: 'var(--md-on-surface-muted)', margin: '6px 0 0' }}>
               {preset.hint}
             </p>
           </div>
@@ -231,7 +231,7 @@ export function SettingsDrawer({ settings, onSave, onClose }: SettingsDrawerProp
           </div>
         </div>
 
-        <div className="topbar" style={{ borderTop: '1px solid var(--border)', borderBottom: 'none' }}>
+        <div className="topbar" style={{ borderTop: '1px solid var(--md-outline-variant)', borderBottom: 'none' }}>
           <button type="button" className="btn" onClick={onClose}>
             取消
           </button>

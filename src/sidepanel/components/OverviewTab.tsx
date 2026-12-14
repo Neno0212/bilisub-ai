@@ -78,7 +78,7 @@ export function OverviewTab({ video, onSeek, onDownloadCover }: OverviewTabProps
           ))}
         </div>
 
-        <label className="row-gap" style={{ fontSize: 12, color: 'var(--text-secondary)', cursor: 'pointer' }}>
+        <label className="row-gap" style={{ fontSize: 12, color: 'var(--md-on-surface-variant)', cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={useCookies}
@@ -100,7 +100,7 @@ export function OverviewTab({ video, onSeek, onDownloadCover }: OverviewTabProps
         </div>
 
         {video.chapters.length === 0 ? (
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div style={{ fontSize: 12, color: 'var(--md-on-surface-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Film size={13} />
             原视频简介未包含标准章节时间戳，可在「投稿包」页由 AI 自动提炼。
           </div>

@@ -35,7 +35,7 @@ export function BiliKitTab({ kit, generating, onGenerate }: BiliKitTabProps) {
             {generating ? '生成中...' : kit ? '重新生成' : '一键生成'}
           </button>
         </div>
-        <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        <div style={{ fontSize: 12, color: 'var(--md-on-surface-variant)' }}>
           基于视频原信息与字幕内容，自动产出 B 站风格中文标题、规范出处简介、中文时间轴、推荐标签与英文授权申请邮件。
         </div>
       </div>
@@ -58,7 +58,7 @@ export function BiliKitTab({ kit, generating, onGenerate }: BiliKitTabProps) {
                     <span>
                       {idx + 1}. {title}
                     </span>
-                    {copiedKey === key ? <Check size={13} color="var(--accent-green)" /> : <Copy size={13} />}
+                    {copiedKey === key ? <Check size={13} color="var(--md-success-fg)" /> : <Copy size={13} />}
                   </button>
                 );
               })}

@@ -167,7 +167,7 @@ export function SubtitlesTab({
                 <button
                   type="button"
                   className="btn"
-                  style={{ flex: 1, borderColor: 'var(--accent-red)', color: '#ff948f' }}
+                  style={{ flex: 1, borderColor: 'var(--md-error-border)', color: 'var(--md-error-fg)', background: 'var(--md-error-bg)' }}
                   onClick={onStopTranslate}
                 >
                   <Square size={13} />
@@ -178,7 +178,7 @@ export function SubtitlesTab({
 
             {translating && (
               <div>
-                <div className="row-between" style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                <div className="row-between" style={{ fontSize: 11.5, color: 'var(--md-on-surface-variant)', marginBottom: 4 }}>
                   <span>正在分块语境精翻中...</span>
                   <span>{progressPct}%</span>
                 </div>
@@ -236,7 +236,7 @@ export function SubtitlesTab({
           </div>
 
           <div className="row-gap">
-            <Search size={14} color="var(--text-muted)" />
+            <Search size={14} color="var(--md-on-surface-muted)" />
             <input
               className="input"
               value={query}
@@ -257,7 +257,7 @@ export function SubtitlesTab({
                   >
                     ▶ {formatDisplayTime(cue.startMs / 1000)}
                   </button>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>#{cue.index}</span>
+                  <span style={{ fontSize: 11, color: 'var(--md-on-surface-muted)' }}>#{cue.index}</span>
                 </div>
                 <div className="cue-source">{cue.sourceText}</div>
                 <input

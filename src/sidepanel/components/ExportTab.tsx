@@ -47,7 +47,7 @@ export function ExportTab({ video, cues, kit, bilingualMode }: ExportTabProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${sanitizeFilename(video.title)}_BiliPorter.zip`;
+      a.download = `${sanitizeFilename(video.title)}_BiliSubAI.zip`;
       a.click();
       URL.revokeObjectURL(url);
       setDoneMsg('ZIP 素材包已开始下载！');
