@@ -228,6 +228,24 @@ async function triggerPlayerCaptions(
   return captured;
 }
 
+function findPotFromPerformance(videoId: string): string | null {
+  try {
+    const entries = performance.getEntriesByType('resource');
+    for (let i = entries.length - 1; i >= 0; i--) {
+      const name = entries[i].name;
+      if (!name.includes('/api/timedtext')) continue;
+      const u = new URL(name);
+      if (u.searchParams.get('v') === videoId) {
+        const pot = u.searchParams.get('pot');
+        if (pot) return pot;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
 window.addEventListener('message', async (event: MessageEvent) => {
   if (event.source !== window) return;
   const msg = event.data as Partial<BridgeRequest> | null;
@@ -243,8 +261,8 @@ window.addEventListener('message', async (event: MessageEvent) => {
       return;
     }
 
-    // Strategy 2: Reuse captured PO token for this videoId
-    const existingPot = latestPotByVideo.get(videoId);
+    // Strategy 2: Reuse captured PO token (memory or performance resource entries)
+    const existingPot = latestPotByVideo.get(videoId) ?? findPotFromPerformance(videoId);
     if (existingPot && baseUrl) {
       const body = await fetchWithPot(baseUrl, existingPot);
       if (body) {
