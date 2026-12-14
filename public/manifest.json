@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "BiliPorter - YouTube → B站 搬运制片台",
+  "version": "1.0.0",
+  "description": "YouTube 侧边栏双语字幕 AI 精翻、视频同步校对与 B 站投稿素材包生成器（原生支持 AMD Radeon Cloud 与 NVIDIA NIM）",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "打开 BiliPorter 搬运制片台",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://i.ytimg.com/*",
+    "https://developer.amd.com.cn/*",
+    "https://integrate.api.nvidia.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ]
+}
