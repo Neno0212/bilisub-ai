@@ -28,9 +28,17 @@
 
 ---
 
-## 本地构建与安装（30 秒上手）
+## 安装指南（30 秒上手）
 
-### 1. 克隆并构建
+### 方式一：直接下载成品安装包（推荐，无需 Node.js）
+
+1. 前往 **[Releases 最新版本页面](https://github.com/Neno0212/bili-porter/releases/latest)**，下载 `BiliSub-AI-v*.zip` 并解压到一个固定文件夹（不要删除该文件夹）。
+2. 打开 Chrome 地址栏输入 `chrome://extensions`（Edge 为 `edge://extensions`）。
+3. 开启右上角的 **开发者模式**。
+4. 点击左上角 **加载已解压的扩展程序**，选中刚才解压出来的文件夹即可！
+5. 打开任意 YouTube 视频页面，点击浏览器右上角的 **BiliSub AI** 图标展开侧边栏。
+
+### 方式二：从源码本地构建（开发者）
 
 ```bash
 git clone https://github.com/Neno0212/bili-porter.git
@@ -39,14 +47,7 @@ npm install
 npm run build
 ```
 
-构建完成后会在项目根目录下生成 `dist/` 文件夹。
-
-### 2. 加载到 Chrome / Edge
-
-1. 打开浏览器地址栏输入 `chrome://extensions`（Edge 为 `edge://extensions`）。
-2. 开启右上角的 **开发者模式**。
-3. 点击左上角 **加载已解压的扩展程序**，选择刚才生成的 `dist` 目录。
-4. 打开任意 YouTube 视频页面，点击浏览器右上角的 **BiliPorter** 图标即可展开侧边栏工作台。
+构建完成后会在项目根目录下生成 `dist/` 文件夹，按上述步骤在 `chrome://extensions` 中加载 `dist/` 目录即可。
 
 ### 3. 配置 AMD Radeon Cloud / NVIDIA NIM Key
 
