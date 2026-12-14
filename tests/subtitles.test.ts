@@ -5,6 +5,7 @@ import {
   formatAssTime,
   formatDisplayTime,
   formatSrtTime,
+  parseAnySubtitleText,
   parseVttOrSrt,
   parseYouTubeJson3,
 } from '../src/shared/subtitles';
@@ -75,5 +76,17 @@ Second &amp; final`;
     expect(ass).toContain('[V4+ Styles]');
     expect(ass).toContain('Dialogue: 0,0:00:01.00,0:00:03.50,ZhMain,,0,0,0,,欢迎回来！');
     expect(ass).toContain('Dialogue: 0,0:00:01.00,0:00:03.50,EnSub,,0,0,0,,Welcome back!');
+  });
+
+  it('auto-detects and parses YouTube srv3 and legacy XML timedtext', () => {
+    const srv3 = `<timedtext><body><p t="1500" d="2000"><s>Hello </s><s>YouTube</s></p></body></timedtext>`;
+    const srv3Cues = parseAnySubtitleText(srv3);
+    expect(srv3Cues).toHaveLength(1);
+    expect(srv3Cues[0]).toMatchObject({ startMs: 1500, endMs: 3500, sourceText: 'Hello YouTube' });
+
+    const legacy = `<transcript><text start="2.5" dur="1.5">Auto caption &amp; test</text></transcript>`;
+    const legacyCues = parseAnySubtitleText(legacy);
+    expect(legacyCues).toHaveLength(1);
+    expect(legacyCues[0]).toMatchObject({ startMs: 2500, endMs: 4000, sourceText: 'Auto caption & test' });
   });
 });

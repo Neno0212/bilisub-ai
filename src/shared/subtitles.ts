@@ -130,6 +130,95 @@ export function parseVttOrSrt(raw: string): SubtitleCue[] {
   return cues;
 }
 
+/**
+ * Parses YouTube timedtext XML responses (both srv3 `<p t="" d="">` and legacy `<text start="" dur="">`).
+ */
+export function parseTimedTextXml(raw: string): SubtitleCue[] {
+  const cues: SubtitleCue[] = [];
+
+  // Format A: srv3 `<p t="1230" d="2400">...</p>`
+  const pRegex = /<p\b([^>]*)>([\s\S]*?)<\/p>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pRegex.exec(raw)) !== null) {
+    const attrs = match[1];
+    const body = match[2];
+    const tMatch = attrs.match(/\bt="(\d+)"/);
+    if (!tMatch) continue;
+    const dMatch = attrs.match(/\bd="(\d+)"/);
+    const startMs = Number(tMatch[1]);
+    const durMs = dMatch ? Number(dMatch[1]) : 2500;
+    const text = cleanCaptionText(body);
+    if (!text) continue;
+
+    const prev = cues[cues.length - 1];
+    if (prev && prev.sourceText === text && startMs - prev.endMs < 600) {
+      prev.endMs = Math.max(prev.endMs, startMs + durMs);
+      continue;
+    }
+    if (prev && prev.endMs > startMs) {
+      prev.endMs = Math.max(prev.startMs + 200, startMs);
+    }
+    cues.push({
+      index: cues.length + 1,
+      startMs,
+      endMs: startMs + Math.max(200, durMs),
+      sourceText: text,
+      targetText: '',
+    });
+  }
+
+  if (cues.length > 0) return cues;
+
+  // Format B: legacy `<text start="1.23" dur="2.4">...</text>`
+  const textRegex = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi;
+  while ((match = textRegex.exec(raw)) !== null) {
+    const attrs = match[1];
+    const body = match[2];
+    const sMatch = attrs.match(/\bstart="([\d.]+)"/);
+    if (!sMatch) continue;
+    const dMatch = attrs.match(/\bdur="([\d.]+)"/);
+    const startMs = Math.round(Number(sMatch[1]) * 1000);
+    const durMs = dMatch ? Math.round(Number(dMatch[1]) * 1000) : 2500;
+    const text = cleanCaptionText(body);
+    if (!text) continue;
+
+    cues.push({
+      index: cues.length + 1,
+      startMs,
+      endMs: startMs + Math.max(200, durMs),
+      sourceText: text,
+      targetText: '',
+    });
+  }
+
+  return cues;
+}
+
+/**
+ * Automatically detects and parses JSON3, XML (srv3/legacy), VTT, or SRT subtitle text.
+ */
+export function parseAnySubtitleText(raw: string): SubtitleCue[] {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const cues = parseYouTubeJson3(parsed);
+      if (cues.length > 0) return cues;
+    } catch {
+      // fall through
+    }
+  }
+
+  if (trimmed.startsWith('<')) {
+    const xmlCues = parseTimedTextXml(trimmed);
+    if (xmlCues.length > 0) return xmlCues;
+  }
+
+  return parseVttOrSrt(trimmed);
+}
+
 export function formatSrtTime(ms: number): string {
   const safe = Math.max(0, Math.round(ms));
   const hours = Math.floor(safe / 3_600_000);

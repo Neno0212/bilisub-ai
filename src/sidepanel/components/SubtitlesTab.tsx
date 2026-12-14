@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Download, Languages, Loader2, Search, Sparkles, Square } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { Download, Languages, Loader2, Search, Sparkles, Square, Upload } from 'lucide-react';
 import {
   exportBilingualAss,
   exportBilingualSrt,
   formatDisplayTime,
+  parseAnySubtitleText,
 } from '../../shared/subtitles';
 import { sanitizeFilename } from '../../shared/packager';
 import type { BilingualMode, SubtitleCue, VideoMetadata } from '../../shared/types';
@@ -19,6 +20,7 @@ interface SubtitlesTabProps {
   bilingualMode: BilingualMode;
   onChangeMode: (mode: BilingualMode) => void;
   onLoadCaptions: () => void;
+  onImportCues: (cues: SubtitleCue[]) => void;
   onStartTranslate: () => void;
   onStopTranslate: () => void;
   onUpdateCueTarget: (index: number, nextText: string) => void;
@@ -46,12 +48,25 @@ export function SubtitlesTab({
   bilingualMode,
   onChangeMode,
   onLoadCaptions,
+  onImportCues,
   onStartTranslate,
   onStopTranslate,
   onUpdateCueTarget,
   onSeek,
 }: SubtitlesTabProps) {
   const [query, setQuery] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const parsed = parseAnySubtitleText(text);
+    if (parsed.length > 0) {
+      onImportCues(parsed);
+    }
+    e.target.value = '';
+  };
 
   const translatedCount = useMemo(
     () => cues.filter((c) => c.targetText.trim().length > 0).length,
@@ -79,11 +94,30 @@ export function SubtitlesTab({
             <Languages size={14} />
             源字幕轨道与 AI 精翻
           </div>
-          {cues.length > 0 && (
-            <span className="badge badge-green">
-              已译 {translatedCount}/{cues.length}
-            </span>
-          )}
+          <div className="row-gap">
+            {cues.length > 0 && (
+              <span className="badge badge-green">
+                已译 {translatedCount}/{cues.length}
+              </span>
+            )}
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={translating}
+              title="导入本地 .srt / .vtt 字幕文件"
+            >
+              <Upload size={12} />
+              导入本地
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".srt,.vtt,.xml,.json,.txt"
+              style={{ display: 'none' }}
+              onChange={handleFileChange}
+            />
+          </div>
         </div>
 
         {video.captionTracks.length === 0 ? (

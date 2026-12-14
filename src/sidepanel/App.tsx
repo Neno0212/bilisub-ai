@@ -352,6 +352,10 @@ export default function App() {
                 bilingualMode={bilingualMode}
                 onChangeMode={setBilingualMode}
                 onLoadCaptions={handleLoadCaptions}
+                onImportCues={(imported) => {
+                  setErrorMsg(null);
+                  setCues(imported);
+                }}
                 onStartTranslate={handleStartTranslate}
                 onStopTranslate={() => {
                   stopTranslateRef.current = true;
